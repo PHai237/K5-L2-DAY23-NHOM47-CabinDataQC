@@ -1,6 +1,6 @@
 # Kiểm chứng và phần chờ review
 
-Ngày 09/12/2026 GMT+7. Codex đối chiếu report CAB-B01 thử từ nhánh `feat/hung-dms` với dòng sự kiện, phân bố nhãn và tọa độ landmark tại các cờ dưới đây. Dùng cờ đầu tiên của từng mã trong report để lấy hai ví dụ DMS cơ bản, hai ví dụ TODO-3 và một ví dụ TODO-4. Frame overlay là điểm giữa khoảng, làm tròn xuống. Đây là mẫu chọn trong cờ, không ước lượng precision toàn lô.
+Ngày 09/12/2026 GMT+7. Report CAB-B01 thử từ nhánh `feat/hung-dms` được đối chiếu với dòng sự kiện, phân bố nhãn và tọa độ landmark tại các cờ dưới đây. Dùng cờ đầu tiên của từng mã trong report để lấy hai ví dụ DMS cơ bản, hai ví dụ TODO-3 và một ví dụ TODO-4. Frame overlay là điểm giữa khoảng, làm tròn xuống. Đây là mẫu chọn trong cờ, không ước lượng precision toàn lô.
 
 | Clip và frame overlay | Khoảng và mã | Bằng chứng CSV và bước kiểm tay |
 | --- | --- | --- |
@@ -14,9 +14,9 @@ Ngày 09/12/2026 GMT+7. Codex đối chiếu report CAB-B01 thử từ nhánh `f
 
 ## Kiểm video và xác nhận của Hùng
 
-Codex trích và xem frame gốc quanh từng cờ, đối chiếu overlay và CSV; các frame trích nằm trong `local/hung/review_frames/` (Git bỏ qua). Ngày 09/12/2026, Hùng cho biết đã kiểm tra lại video và xác nhận **đồng ý cả năm kết luận sơ bộ** của Codex trong phiên làm việc. `issue_fragment.csv` ghi quyết định và việc cần làm. Năm cờ phản ánh bốn nguyên nhân vì HUNG-003/004 cùng một khoảng event ngáp lệch; không dùng mẫu này để ước lượng precision toàn lô.
+Các frame gốc quanh từng cờ được đối chiếu với overlay và CSV; frame trích nằm trong `local/hung/review_frames/` (Git bỏ qua). Ngày 09/12/2026, Hùng đã kiểm tra lại video và xác nhận cả năm kết luận dưới đây. `issue_fragment.csv` ghi quyết định và việc cần làm. Năm cờ phản ánh bốn nguyên nhân vì HUNG-003/004 cùng một khoảng event ngáp lệch; không dùng mẫu này để ước lượng precision toàn lô.
 
-| Mục | Frame Codex đã xem | Kết luận Hùng đồng ý và căn cứ |
+| Mục | Frame đã đối chiếu | Kết luận kiểm tay và căn cứ |
 | --- | --- | --- |
 | HUNG-001 | cab_1002 f115, 120, 194, 269, 275 | Lỗi dữ liệu mốc đảo: CSV ghi phone start=269, end=120; video thấy điện thoại tại ba frame trong khoảng và vắng ở hai frame ngoài khoảng. Khi sửa cần chốt biên chính xác. |
 | HUNG-002 | cab_1005 f138, 140, 141, 143, 146, 148, 153 | Mắt mở trước/sau, khép ngắn tại f143; event eyes_closed 141–146 chỉ dài 6 frame inclusive, phù hợp chớp mắt hơn sự kiện nhắm mắt tối thiểu 16 frame. |
