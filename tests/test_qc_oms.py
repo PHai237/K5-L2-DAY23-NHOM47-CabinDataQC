@@ -69,7 +69,8 @@ def make_lot(anns_by_img, pose_by_pid=None, image_sizes=None, vung_ghe=None):
     for pid, pts in (pose_by_pid or {}).items():
         pose[pid] = dict(pts)
     images = []
-    for img_id, (w, h) in (image_sizes or {img: (1280, 800) for img in anns_by_img}).items():
+    resolved_sizes = {img: (1280, 800) for img in anns_by_img} if image_sizes is None else image_sizes
+    for img_id, (w, h) in resolved_sizes.items():
         images.append({"id": img_id, "file_name": f"oms_{img_id:04d}.jpg", "width": w, "height": h})
     return {
         "coco": {"images": images, "annotations": [], "categories": []},
@@ -284,6 +285,7 @@ class Todo6SeatbeltMaskTest(unittest.TestCase):
             },
             image_sizes={},  # kiểm fallback tính canvas từ tọa độ
         )
+        self.assertEqual(L["coco"]["images"], [])
         flags = run_checker(qc_oms.todo6_bai2_mat_na, L)
         self.assertEqual(len(flags), 1)
         self.assertEqual(flags[0]["quy_tac"], "mat_na_trung")
@@ -397,6 +399,34 @@ class Todo7PoseTest(unittest.TestCase):
             ("ann=2", "pose_dao_lr"),
         ])
 
+    def test_pose_dao_lr_equal_x_tie_not_flagged(self):
+        # Giữ hành vi hiện tại: x(L) == x(R) là trường hợp hòa, chưa đủ chứng minh đảo trái/phải.
+        p_tie = make_valid_pose()
+        p_tie[6] = make_pt(950.0, 510.0)
+        p_tie[7] = make_pt(950.0, 510.0)
+        p_tie[12] = make_pt(950.0, 690.0)
+        p_tie[13] = make_pt(950.0, 690.0)
+        L = make_lot(
+            {1: [{"id": 1, "category_id": 1, "bbox": [850, 400, 200, 350], "attributes": {}}]},
+            pose_by_pid={1: p_tie},
+        )
+        self.assertEqual(run_checker(qc_oms.todo7_bai4_pose, L), [])
+
+    def test_pose_thieu_scope_mixed_scope_assumption(self):
+        # Giả định hiện tại: chỉ cần ít nhất 1 dòng của skeleton mang UNCERTAIN_SCOPE thì xem là đã gắn scope.
+        p_mixed = {
+            1: make_pt(100, 200, scope="UNCERTAIN_SCOPE"),
+            2: make_pt(110, 195, scope=""),
+            3: make_pt(90, 195, scope=""),
+            4: make_pt(120, 200, scope=""),
+            5: make_pt(80, 200, scope=""),
+        }
+        L = make_lot(
+            {1: [{"id": 1, "category_id": 1, "bbox": [0, 0, 150, 250], "attributes": {}}]},
+            pose_by_pid={1: p_mixed},
+        )
+        self.assertEqual(run_checker(qc_oms.todo7_bai4_pose, L), [])
+
 
 class OmsAdvancedTest(unittest.TestCase):
     def test_seat_theo_hong_positive_and_negative(self):
@@ -444,6 +474,62 @@ class OmsAdvancedTest(unittest.TestCase):
         )
         flags = run_checker(qc_oms.tuychon_oms_nang_cao, L)
         self.assertEqual([(f["vi_tri"], f["quy_tac"]) for f in flags], [("ann=73", "belt_khong_can_cu")])
+
+    def test_belt_khong_can_cu_zero_pixel_or_out_of_canvas_mask_still_flags(self):
+        # P2 regression: mask rasterize ra 0 pixel (tọa độ lỗi hoặc nằm hoàn toàn ngoài canvas)
+        # không được xem là bằng chứng dây hợp lệ.
+        def make_occ_shoulders(cx, cy):
+            p = make_valid_pose(cx=cx, cy=cy)
+            p[6] = make_pt(cx + 40, cy + 70, occluded="1", outside="0")
+            p[7] = make_pt(cx - 40, cy + 70, occluded="1", outside="0")
+            return p
+
+        L = make_lot(
+            {
+                1: [
+                    # S1: không mask -> cờ
+                    {"id": 1, "category_id": 1, "bbox": [850, 400, 200, 350],
+                     "attributes": {"seat": "S1", "age": "adult", "belt": "fastened"}},
+                    # S2: mask hợp lệ trong canvas (area > 0) -> không cờ
+                    {"id": 2, "category_id": 1, "bbox": [180, 400, 200, 350],
+                     "attributes": {"seat": "S2", "age": "adult", "belt": "fastened"}},
+                    {"id": 12, "category_id": 4, "bbox": [210, 510, 80, 140],
+                     "segmentation": [make_rect_poly(210, 510, 290, 650)],
+                     "attributes": {"part": "diagonal", "seat": "S2"}},
+                    # S3: polygon nằm hoàn toàn ngoài canvas 1280x800 (rasterize 0 pixel) -> cờ
+                    {"id": 3, "category_id": 1, "bbox": [880, 130, 150, 180],
+                     "attributes": {"seat": "S3", "age": "adult", "belt": "fastened"}},
+                    {"id": 13, "category_id": 4, "bbox": [2000, 2000, 50, 50],
+                     "segmentation": [make_rect_poly(2000, 2000, 2050, 2050)],
+                     "attributes": {"part": "diagonal", "seat": "S3"}},
+                    # S4: polygon đủ 6 phần tử nhưng chứa tọa độ không hợp lệ (rasterize 0 pixel) -> cờ
+                    {"id": 4, "category_id": 1, "bbox": [560, 130, 150, 180],
+                     "attributes": {"seat": "S4", "age": "adult", "belt": "fastened"}},
+                    {"id": 14, "category_id": 4, "bbox": [580, 200, 80, 100],
+                     "segmentation": [["bad", 200, 660, 200, 660, 300]],
+                     "attributes": {"part": "diagonal", "seat": "S4"}},
+                    # S5: có 1 mask ngoài canvas NHƯNG có thêm 1 mask hợp lệ (area > 0) -> không cờ
+                    {"id": 5, "category_id": 1, "bbox": [240, 130, 150, 180],
+                     "attributes": {"seat": "S5", "age": "adult", "belt": "fastened"}},
+                    {"id": 15, "category_id": 4, "bbox": [2000, 2000, 50, 50],
+                     "segmentation": [make_rect_poly(2000, 2000, 2050, 2050)],
+                     "attributes": {"part": "diagonal", "seat": "S5"}},
+                    {"id": 16, "category_id": 4, "bbox": [260, 200, 80, 100],
+                     "segmentation": [make_rect_poly(260, 200, 340, 300)],
+                     "attributes": {"part": "diagonal", "seat": "S5"}},
+                ]
+            },
+            pose_by_pid={
+                1: make_occ_shoulders(980.0, 500.0),
+                2: make_occ_shoulders(300.0, 500.0),
+                3: make_occ_shoulders(960.0, 130.0),
+                4: make_occ_shoulders(640.0, 130.0),
+                5: make_occ_shoulders(315.0, 130.0),
+            },
+            image_sizes={1: (1280, 800)},
+        )
+        flags = [f for f in run_checker(qc_oms.tuychon_oms_nang_cao, L) if f["quy_tac"] == "belt_khong_can_cu"]
+        self.assertEqual([f["vi_tri"] for f in flags], ["ann=1", "ann=3", "ann=4"])
 
     def test_child_seat_lech_and_khong_tre_and_valid_child(self):
         L = make_lot(

@@ -29,7 +29,9 @@ Tất cả quy tắc dưới đây dùng `phan = "oms"`, `doi_tuong = str(image_
 - **Trùng mask đúng bằng `30.0%`:** điều kiện nghiêm ngặt `> 30%` (`inter * 10 > 3 * min_area`), đúng `30%` không cờ.
 - **Khoanh tay (`x(11) > x(10)`):** hợp lệ theo Bài 4, `pose_dao_lr` chỉ kiểm vai (`6/7`) và hông (`12/13`).
 - **Hết mốc đầu (`1–5`) hoặc có đủ `6` điểm Visible hoặc đã gắn `UNCERTAIN_SCOPE`:** không cờ `pose_thieu_scope`.
-- **Hai vai bị che nhưng vẫn thấy mặt nạ dây trên ghế đó:** không cờ `belt_khong_can_cu`.
+- **Hai vai bị che nhưng vẫn thấy mặt nạ dây trên ghế đó:** không cờ `belt_khong_can_cu` (chỉ áp dụng khi mặt nạ rasterize trên canvas ảnh có `area > 0` pixel; mask `0` pixel hoặc nằm ngoài canvas vẫn bị cờ).
+- **Biên hòa tọa độ `pose_dao_lr` (`x(7) == x(6)` hoặc `x(13) == x(12)`):** giữ hành vi không cờ vì hòa tọa độ x chưa đủ chứng minh đảo trái/phải.
+- **Giả định `mixed scope` cho `pose_thieu_scope`:** kiểm theo `any(scope == "UNCERTAIN_SCOPE")` trên các dòng của skeleton (chỉ cần ít nhất 1 dòng mang `UNCERTAIN_SCOPE` thì coi là đã gắn scope; không tự đặt guideline mới).
 
 ## 3. Giới hạn và lưu ý khi kiểm tay
 - **Cờ là câu hỏi, không phải lệnh sửa hàng loạt:** đặc biệt `ghe_tre_khong_tre` (`muc=thap`) không phân biệt được ghế trẻ em trống thật với ca thiếu nhãn trẻ nếu chỉ nhìn JSON/CSV — bắt buộc mở ảnh xác nhận.

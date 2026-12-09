@@ -331,20 +331,24 @@ def tuychon_oms_nang_cao(L, emit):
     anh = L.get("anh") or {}
     pose_map = L.get("pose") or {}
     vung_ghe = L.get("vung_ghe") or {}
+    sizes = _image_sizes(L)
 
     for img, anns in anh.items():
         persons = [a for a in anns if ten.get(a.get("category_id")) == "person"]
         child_seats = [a for a in anns if ten.get(a.get("category_id")) == "child_seat"]
         belts = [a for a in anns if ten.get(a.get("category_id")) == "seatbelt"]
 
-        # Ghế đã có mặt nạ dây nhìn thấy (hợp lệ dù hai vai bị che)
-        belt_seats = {
-            b.get("attributes", {}).get("seat")
-            for b in belts
-            if b.get("attributes", {}).get("seat")
-            and isinstance(b.get("segmentation"), list)
-            and any(isinstance(poly, (list, tuple)) and len(poly) >= 6 for poly in b["segmentation"])
-        }
+        # Ghế đã có mặt nạ dây nhìn thấy thật (rasterize trên canvas ảnh có area > 0 pixel)
+        belt_seats = set()
+        if belts:
+            w, h = _resolve_canvas_size(img, anns, pose_map, sizes)
+            for b in belts:
+                b_seat = (b.get("attributes") or {}).get("seat")
+                if not b_seat:
+                    continue
+                _, area = _rasterize_mask(b.get("segmentation"), w, h)
+                if area > 0:
+                    belt_seats.add(b_seat)
 
         for p in persons:
             pid = p["id"]

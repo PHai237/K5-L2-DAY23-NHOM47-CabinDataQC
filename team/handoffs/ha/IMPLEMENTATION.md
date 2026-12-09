@@ -35,9 +35,11 @@ Các helper đặt nội bộ (tiền tố `_`) trong `src/qc_oms.py`, chỉ dù
 - `_seat_for_point(x, y, vung_ghe)` và `_box_center_in_box(inner_bbox, outer_bbox)`:
   - Tra vùng ghế trực tiếp từ `L["vung_ghe"]` (lấy từ `so_do_ghe.json` của chính lô, không hardcode tọa độ).
   - Kiểm tra `ghe_tre_lech` và `ghe_tre_khong_tre` dựa trên tâm bbox của `person` nằm trong bbox `child_seat` (tránh lỗi khi một trẻ bị gán nhầm nhãn ghế che mất cờ ghế trống ở ghế kia).
+- **Sửa P2 trong `tuychon_oms_nang_cao()` (`PHASE 04-C-FIX`):**
+  - `belt_seats` tái sử dụng `_image_sizes`, `_resolve_canvas_size`, `_rasterize_mask` và chỉ coi mặt nạ dây là bằng chứng hợp lệ khi `area > 0` pixel trên canvas ảnh (loại trừ polygon tọa độ lỗi hoặc nằm hoàn toàn ngoài khung ảnh; vẫn giữ ngoại lệ hai vai không Visible nhưng có mask hợp lệ).
 
 ## 4. Phần đã xong và phần còn chờ
-- **Đã xong:** Triển khai đầy đủ TODO-6, TODO-7, OMS nâng cao; bộ 18 unit test độc lập trong `tests/test_qc_oms.py`; chạy kiểm thử toàn bộ 33/33 test; chạy grader `CAB-L01` và smoke run `CAB-B01`; 5 tài liệu handoff.
+- **Đã xong:** Triển khai đầy đủ TODO-6, TODO-7, OMS nâng cao (kèm sửa P2 `PHASE 04-C-FIX`); bộ 21 unit test độc lập trong `tests/test_qc_oms.py`; chạy kiểm thử toàn bộ 36/36 test; chạy grader `CAB-L01`, smoke run `CAB-B01`, kiểm deterministic và hash dữ liệu; 5 tài liệu handoff + `issue_fragment.csv` sơ bộ (16 dòng) và báo cáo cá nhân `report/team/2A202603325_NguyenNhatHa.md`.
 - **Còn chờ (không chặn PR code):**
   - Kiểm tay toàn bộ cờ OMS mức `cao` bởi chính Hạ sau khi Hải tích hợp sinh report `CAB-B01` cuối cùng (có thể đối chiếu từ danh sách cờ sơ bộ trong `REVIEW_NOTES.md`).
   - Review PR bởi Hùng và final review bởi Hải; Hạ review phần tích hợp của Hải.
