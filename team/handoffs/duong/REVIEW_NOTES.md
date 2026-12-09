@@ -55,7 +55,7 @@ Lấy từ `manifest.csv` (cột consent_id) và report CAB-B01 tại `15c82be`.
 ## Blocker / việc tiếp
 
 - Kiểm tay 18 issue: đã xong (2026-12-09).
-- Kiểm chéo DMS của Hùng: PR #3 (`feat/hung-dms`) đã mở; kết quả kiểm chéo ghi ở mục "Kiểm chéo PR #3" bên dưới khi thực hiện.
+- Kiểm chéo DMS của Hùng: PR #3 (`feat/hung-dms`) đã mở; kết quả chạy/đọc code ở `CROSS_REVIEW_PR3.md` (AI chạy trong phiên Dương, Dương cần đọc lại trước khi gửi Hùng/Hải).
 - Họ tên/MSSV Dương gửi Hải để Hải điền `TEAM.md` (Dương không sửa file chung).
 
 ## Lệnh đếm lại ma trận
