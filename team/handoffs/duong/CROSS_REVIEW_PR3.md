@@ -60,4 +60,4 @@ Không thấy vấn đề interface/ownership. Kết luận cuối của reviewe
 - Test `chong_lan` cũ đổi expected từ `5` thành `4-5`, `5-6`: hợp lý vì sự kiện đảo (6,4) nay tham gia phép so giao — không phải đổi expected để che lỗi.
 - Chạy thật (worktree tạm: integration `142ca63` + merge thử `33f130b`, chỉ trên máy): test DMS OK; toàn suite **127/127 OK**; CAB-L01 51 cờ, bắt buộc precision 89,7% (26/29), recall 100% (26/26); điểm cộng 41,7% (5/12), 5/5; cờ `cab_9003 100-239 frame_thieu_su_kien` **không còn**. Regression CAB-L01 / CAB-B01 ok=true (51 / 81 cờ, input không đổi, CLI tái lập). Số khớp TEST_RESULTS của Hùng.
 - DMS còn 5 cờ không khớp đáp án luyện (`su_kien_vs_frame` 1, `nhay_diem` 2, `lech_kich_ban` 2) đúng là các vấn đề #2–#4 đã kết luận không yêu cầu sửa.
-- Kết luận đề xuất: vấn đề #1 **đã được sửa đúng**; sẵn sàng để Hải review sau khi đổi base. AI chạy lệnh trong phiên của Dương; Dương cần đọc và xác nhận.
+- Kết luận đề xuất: vấn đề #1 **đã được sửa đúng**; sẵn sàng để Hải review sau khi đổi base. AI chạy lệnh trong phiên của Dương; Dương đọc lại ngày 9/12/2026, đồng ý.
