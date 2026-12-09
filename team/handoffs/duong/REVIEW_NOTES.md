@@ -12,24 +12,24 @@ Số dòng tính cả dòng header (dòng 1 = header), bảng trong `lo/CAB-B01/
 
 | Issue | Cờ script | Mở ở đâu | Giá trị AI quan sát | Đề xuất (AI) | Dương tự xem (ngày, kết luận) |
 | --- | --- | --- | --- | --- | --- |
-| DUONG-001 | thieu_phieu cab_2033.mp4 | manifest:33 · consent_id, ghi_chu | consent_id trống, real, "phiếu gửi sau" | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-002 | thieu_phieu cab_2275.mp4 | manifest:269 · consent_id, ghi_chu | trống, real, "đã đồng ý miệng" | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-003 | phieu_sai_nguoi cab_2094.mp4 | manifest:93 (P002, C001); phieu_dong_y:2 · person_id | C001 thuộc P001 | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-004 | phieu_khong_hop_le ×5 | phieu_dong_y:22 · trang_thai, ngay_rut; 5 file ở bảng truy vết | da_rut, 2026-12-01 | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-005 | phieu_khong_hop_le ×5 | phieu_dong_y:27 · rut_lai | 0 | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-006 | phieu_khong_hop_le ×4 | phieu_dong_y:46 · nguoi_tick | nhan_vien | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-007 | synth_trong_test syn_0001.png | manifest:302 · source; chia_tap:302 · split | synth, test | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-008 | synth_trong_test syn_0002.png | manifest:303; chia_tap:303 | synth, test | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-009 | synth_trong_test syn_0003.png | manifest:304; chia_tap:304 | synth, test | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-010 | ro_ri_nguoi P002 | chia_tap:73 (cab_2074 train); :93, :174, :233, :253, :274 (test) | 1 train / 5 test | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-011 | o_thieu khau_trang\|dem_ir | manifest (light) × nguoi_tham_gia (phu_kien); muc_tieu.json | 7/10 | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-012 | o_thieu khau_trang\|nang_gat | như trên | 0/10 | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-013 | o_thieu khau_trang\|ham | như trên | 8/10 | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-014 | danh_tinh_ten Nguyen_Van_An_ngap.mp4 | manifest:123 · file | tên dạng Ho_Ten | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-015 | danh_tinh_ten_nang_cao tran.thi.binh_dms03.mp4 | manifest:122 · file | họ + tên chữ thường | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-016 | danh_tinh_gps cab_2252.mp4 | manifest:246 · ghi_chu | GPS + toạ độ | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-017 | danh_tinh_gps_nang_cao cab_2078.mp4 | manifest:77 · ghi_chu | toạ độ không chữ GPS | lỗi thật || 2026-12-09, lỗi thật |
-| DUONG-018 | danh_tinh_bien_so cab_2276.mp4 | manifest:270 · ghi_chu | biển số NNL-NNN.NN | lỗi thật || 2026-12-09, lỗi thật |
+| DUONG-001 | thieu_phieu cab_2033.mp4 | manifest:33 · consent_id, ghi_chu | consent_id trống, real, "phiếu gửi sau" | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-002 | thieu_phieu cab_2275.mp4 | manifest:269 · consent_id, ghi_chu | trống, real, "đã đồng ý miệng" | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-003 | phieu_sai_nguoi cab_2094.mp4 | manifest:93 (P002, C001); phieu_dong_y:2 · person_id | C001 thuộc P001 | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-004 | phieu_khong_hop_le ×5 | phieu_dong_y:22 · trang_thai, ngay_rut; 5 file ở bảng truy vết | da_rut, 2026-12-01 | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-005 | phieu_khong_hop_le ×5 | phieu_dong_y:27 · rut_lai | 0 | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-006 | phieu_khong_hop_le ×4 | phieu_dong_y:46 · nguoi_tick | nhan_vien | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-007 | synth_trong_test syn_0001.png | manifest:302 · source; chia_tap:302 · split | synth, test | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-008 | synth_trong_test syn_0002.png | manifest:303; chia_tap:303 | synth, test | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-009 | synth_trong_test syn_0003.png | manifest:304; chia_tap:304 | synth, test | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-010 | ro_ri_nguoi P002 | chia_tap:73 (cab_2074 train); :93, :174, :233, :253, :274 (test) | 1 train / 5 test | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-011 | o_thieu khau_trang\|dem_ir | manifest (light) × nguoi_tham_gia (phu_kien); muc_tieu.json | 7/10 | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-012 | o_thieu khau_trang\|nang_gat | như trên | 0/10 | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-013 | o_thieu khau_trang\|ham | như trên | 8/10 | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-014 | danh_tinh_ten Nguyen_Van_An_ngap.mp4 | manifest:123 · file | tên dạng Ho_Ten | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-015 | danh_tinh_ten_nang_cao tran.thi.binh_dms03.mp4 | manifest:122 · file | họ + tên chữ thường | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-016 | danh_tinh_gps cab_2252.mp4 | manifest:246 · ghi_chu | GPS + toạ độ | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-017 | danh_tinh_gps_nang_cao cab_2078.mp4 | manifest:77 · ghi_chu | toạ độ không chữ GPS | lỗi thật | 2026-12-09, lỗi thật |
+| DUONG-018 | danh_tinh_bien_so cab_2276.mp4 | manifest:270 · ghi_chu | biển số NNL-NNN.NN | lỗi thật | 2026-12-09, lỗi thật |
 | DUONG-019 | (script không cờ) cab_2019.mp4 | manifest:19 · ghi_chu | "GPS tắt khi thu", không toạ độ | **hợp lệ — đối chứng, không tính vào số cờ đã xác nhận** | |
 
 Gợi ý kiểm ma trận (DUONG-011…013) không cần đếm tay 300 dòng: lọc manifest `source=real` theo `light`, tra `phu_kien` của từng person_id trong nguoi_tham_gia; hoặc chạy lại lệnh `awk` ở cuối file và so với số trên.
