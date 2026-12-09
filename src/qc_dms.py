@@ -106,8 +106,9 @@ def todo3_dms_su_kien_vs_frame(L, emit):
         for event in L["events"].get(clip, ()):
             start, end = int(event["start"]), int(event["end"])
             rule = event["event"]
-            if start > end or rule not in NHAN_SU_KIEN:
+            if rule not in NHAN_SU_KIEN:
                 continue
+            start, end = min(start, end), max(start, end)
             intervals[rule].append((start, end))
             field, expected = NHAN_SU_KIEN[rule]
             labels = [row.get(field) for frame, row in rows.items() if start <= frame <= end]

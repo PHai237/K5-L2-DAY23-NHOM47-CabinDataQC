@@ -20,3 +20,21 @@ Các lệnh dưới đây dùng `.venv/Scripts/python.exe -X utf8` từ gốc re
 | Nhánh DMS | 46 | 16 | 28 | 2 | 14/38 = 36,8% | 14/26 = 53,8% |
 
 Điểm cộng trên nhánh DMS là P=2/6=33,3% và R=2/5=40,0%. TP/FP tổng gộp cả bắt buộc và điểm cộng. Hệ số là của script thử, gồm hồ sơ/OMS còn ở scaffold. CAB-B01 không có ground truth công khai nên chỉ báo số cờ và kết quả chạy.
+
+## Follow-up TODO-3 trên integration
+
+Nhánh `feat/hung-dms-followup` tạo từ `lead/integration` tại `b633886`. Trước khi sửa, đã giữ nguyên WIP ở worktree `feat/hung-dms`. Dương tái hiện tại `team/handoffs/duong/CROSS_REVIEW_PR3.md`: event `phone` đảo mốc bị bỏ khỏi coverage và gây thêm `frame_thieu_su_kien`.
+
+Thay đổi: TODO-3 chuẩn hóa `(start, end)` bằng min/max để đối chiếu nhãn, overlap và coverage. `dms_bang_su_kien` vẫn đọc mốc gốc và giữ cờ `end_nho_hon_start`. Test mới kiểm event đảo phủ 30/30, đúng 15/30 và 14/30 frame, kèm kiểm đối chiếu nhãn trên khoảng đảo. Test overlap được cập nhật vì khoảng đảo nay tham gia phép so giao.
+
+Kết quả chạy bằng Python 3.12.10 trong `.venv` từ worktree follow-up:
+
+| Lệnh | Kết quả |
+| --- | --- |
+| `-m unittest discover -s tests -p test_qc_dms.py -q` | 15/15 đạt, exit 0 |
+| `-m unittest discover -s tests -q` | 127/127 đạt, exit 0 |
+| `src/kiem_cabin.py luyen/CAB-L01 --out local/hung/report_luyen.csv` | 51 cờ, exit 0 |
+| `src/cham_report.py local/hung/report_luyen.csv luyen/dap_an_CAB-L01.csv` | Exit 0, 31 TP riêng biệt, 10 trùng, 10 FP; bắt buộc P=26/29=89,7%, R=26/26=100%; điểm cộng P=5/12=41,7%, R=5/5=100% |
+| `src/kiem_cabin.py lo/CAB-B01 --out local/hung/report_CAB-B01.csv` | 81 cờ, exit 0; smoke, không có GT metrics |
+
+Các số follow-up là của integration hiện tại cộng thay đổi DMS, nên khác số nhánh DMS độc lập ở bảng trên. Các cờ CAB-B01 vẫn cần người học kiểm video để phân xử.
