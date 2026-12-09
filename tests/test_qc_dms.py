@@ -88,8 +88,27 @@ class DMSTest(unittest.TestCase):
         lot = data(events=[event("yawn", 6, 4), event("yawn", 2, 5),
                            event("phone", 3, 8), event("yawn", 5, 7)])
         self.assertEqual(self.flags(qc.todo3_dms_su_kien_vs_frame, lot),
-                         [("chong_lan", "5", "cao")])
+                         [("chong_lan", "4-5", "cao"), ("chong_lan", "5-6", "cao")])
         self.assertIn(("end_nho_hon_start", "4-6", "cao"),
+                      self.flags(qc.dms_bang_su_kien, lot))
+
+    def test_reversed_phone_event_still_covers_inclusive_frame_run(self):
+        rows = [frame(n, gaze="phone") for n in range(100, 130)]
+        for start, end, missing in ((129, 100, False), (114, 100, False),
+                                    (113, 100, True)):
+            with self.subTest(start=start, end=end):
+                lot = data(rows, [event("phone", start, end)])
+                expected = [("frame_thieu_su_kien", "100-129", "cao")] if missing else []
+                self.assertEqual(self.flags(qc.todo3_dms_su_kien_vs_frame, lot), expected)
+                self.assertIn(("end_nho_hon_start", f"{end}-{start}", "cao"),
+                              self.flags(qc.dms_bang_su_kien, lot))
+
+    def test_reversed_event_uses_normalized_range_for_label_check(self):
+        rows = [frame(n, mouth="yawn" if n < 4 else "closed") for n in range(10)]
+        lot = data(rows, [event("yawn", 9, 0)])
+        self.assertEqual(self.flags(qc.todo3_dms_su_kien_vs_frame, lot),
+                         [("su_kien_vs_frame", "0-9", "cao")])
+        self.assertIn(("end_nho_hon_start", "0-9", "cao"),
                       self.flags(qc.dms_bang_su_kien, lot))
 
     def test_missing_frames_are_not_labels_or_continuous_runs(self):
