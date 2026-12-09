@@ -52,3 +52,12 @@ Không thấy vấn đề interface/ownership. Kết luận cuối của reviewe
 2. **Không kết luận là lỗi checker.** `eyes_closed` có một frame `open` thì vi phạm trực tiếp điều kiện TODO-3, kể cả khi event đồng thời quá ngắn. Có thể là hai cờ cho hai vấn đề trên cùng event; không nên bỏ cờ nhãn sai chỉ để khớp grader nếu chưa có quyết định quy tắc.
 3. **Cờ `nhay_diem` trùng với `dao_trai_phai` cần xem như cảnh báo chồng lấn, chưa đủ căn cứ yêu cầu sửa.** Một lần đảo trái/phải có thể làm tâm skeleton dịch mạnh, nhưng cả hai rule đều đang được áp dụng.
 4. **`lech_kich_ban` không tự nó chứng minh checker sai.** Nếu số event gán khác số kỳ vọng thì điều kiện của rule đã xảy ra; cờ này có thể cùng nguyên nhân với một event lỗi khác.
+
+## Kiểm lại bản sửa của Hùng — PR #6 (2026-12-09)
+
+- PR #6: head `feat/hung-dms-followup` @ `33f130b` ("Fix TODO-3 coverage for reversed DMS events"), nhánh tạo từ integration `b633886`. **Base của PR đang là `main`** (WORKFLOW yêu cầu `lead/integration`); nếu merge vào main sẽ kéo theo toàn bộ 38 file của integration. Đề nghị Hùng đổi base sang `lead/integration` và thêm mô tả PR (body đang trống).
+- Diff so với `lead/integration` chỉ 3 file trong ownership của Hùng: `src/qc_dms.py` (bỏ `start > end` khỏi điều kiện `continue`, chuẩn hoá `min/max` trước khi tính nhãn/overlap/coverage), `tests/test_qc_dms.py` (+2 test: event đảo phủ 30/30, 15/30 không cờ, 14/30 cờ; đối chiếu nhãn trên khoảng đảo), `team/handoffs/hung/TEST_RESULTS.md`. `dms_bang_su_kien` không đổi nên `end_nho_hon_start` vẫn được báo.
+- Test `chong_lan` cũ đổi expected từ `5` thành `4-5`, `5-6`: hợp lý vì sự kiện đảo (6,4) nay tham gia phép so giao — không phải đổi expected để che lỗi.
+- Chạy thật (worktree tạm: integration `142ca63` + merge thử `33f130b`, chỉ trên máy): test DMS OK; toàn suite **127/127 OK**; CAB-L01 51 cờ, bắt buộc precision 89,7% (26/29), recall 100% (26/26); điểm cộng 41,7% (5/12), 5/5; cờ `cab_9003 100-239 frame_thieu_su_kien` **không còn**. Regression CAB-L01 / CAB-B01 ok=true (51 / 81 cờ, input không đổi, CLI tái lập). Số khớp TEST_RESULTS của Hùng.
+- DMS còn 5 cờ không khớp đáp án luyện (`su_kien_vs_frame` 1, `nhay_diem` 2, `lech_kich_ban` 2) đúng là các vấn đề #2–#4 đã kết luận không yêu cầu sửa.
+- Kết luận đề xuất: vấn đề #1 **đã được sửa đúng**; sẵn sàng để Hải review sau khi đổi base. AI chạy lệnh trong phiên của Dương; Dương cần đọc và xác nhận.
