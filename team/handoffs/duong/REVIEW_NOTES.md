@@ -4,7 +4,7 @@
 
 - **Trợ lý AI (Claude Code)**, 2026-12-09, code ở commit `15c82be` (`feat/duong-hoso`): đối chiếu từng cờ hồ sơ CAB-B01 với bảng gốc bằng `grep`/`awk`/Python, đếm lại ma trận độc lập bằng `awk` (khớp checker từng ô), dựng bảng truy vết phiếu → file. Đây là đối chiếu tự động, **không phải kiểm tay của người học**.
 - **Dương**: 2026-12-09 tự mở bảng hồ sơ CAB-B01 kiểm tay đủ 18 issue DUONG-001…018 theo checklist bên dưới, xác nhận cả 18 là lỗi thật; `quyet_dinh` trong `issue_fragment.csv` đổi sang `loi_that`. DUONG-019 giữ đối chứng hợp lệ, không tính vào số cờ đã xác nhận. (Dương tự xác nhận trong phiên; AI chỉ chép kết quả vào file.)
-- **Hải**: đã review sơ bộ PR #1 (implementation đúng phạm vi, không vấn đề interface — theo tin nhắn của Hải); review độc lập đang chạy.
+- **Hải**: review và APPROVE PR #1, merge vào `lead/integration` tại head `06b504b` (merge commit `d4b9ac5`). PR #4 (bổ sung) chờ Hải review.
 
 ## Checklist kiểm tay CAB-B01 (report `local/duong/report_CAB-B01.csv`, 29 cờ hồ sơ)
 
@@ -55,7 +55,7 @@ Lấy từ `manifest.csv` (cột consent_id) và report CAB-B01 tại `15c82be`.
 ## Blocker / việc tiếp
 
 - Kiểm tay 18 issue: đã xong (2026-12-09).
-- Kiểm chéo DMS của Hùng: chờ Hùng mở PR (tại 2026-12-09 fork chỉ có PR #1).
+- Kiểm chéo DMS của Hùng: PR #3 (`feat/hung-dms`) đã mở; kết quả kiểm chéo ghi ở mục "Kiểm chéo PR #3" bên dưới khi thực hiện.
 - Họ tên/MSSV Dương gửi Hải để Hải điền `TEAM.md` (Dương không sửa file chung).
 
 ## Lệnh đếm lại ma trận

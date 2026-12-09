@@ -53,3 +53,15 @@ So với scaffold trên CAB-B01: baseline hồ sơ 59 cờ (56 thieu_phieu, tron
 ## Ca 5 sai / 5 đúng
 
 Xem AI_RULES.md (output thật, chạy cùng ngày).
+
+## Sau merge vào lead/integration (`d4b9ac5`, chạy 2026-12-09 trên worktree sạch)
+
+| Lệnh | Exit | Kết quả |
+| --- | --- | --- |
+| `python -X utf8 -m unittest discover -s tests` | 0 | Ran 91 tests, OK (gồm test công cụ Lead) |
+| `team/tools/integration_regression.py --lot luyen/CAB-L01` | 0 | ok=true; 3 lần cùng process + 2 CLI tái lập byte; input/FLAGS không đổi; 32 file dữ liệu không đổi hash; 24 cờ; report_content_sha256 `22c60d82…8c1d` |
+| `team/tools/integration_regression.py --lot lo/CAB-B01` | 0 | ok=true; 60 file dữ liệu không đổi hash; 34 cờ (29 hồ sơ); report_content_sha256 `786ee8ee…d562` |
+| `src/cham_report.py <cli_1 luyện> luyen/dap_an_CAB-L01.csv` | 0 | giống trên: 24 cờ, 16 trúng, 8 trùng, 0 nhầm; precision 100% (16/16), recall 61.5% (16/26) |
+| `team/tools/review_pr.py --member duong --metadata <PR #4> --personal-report …` | 0 | ok=true; 4 commit mới đúng ownership, đủ 5 handoff, 44 hàm test |
+
+CAB-B01 vẫn chỉ là smoke/regression, không có precision/recall.

@@ -11,7 +11,7 @@ Phụ trách module hồ sơ `src/qc_hoso.py` trên branch `feat/duong-hoso`, PR
 - TODO-1 phiếu đồng ý: `thieu_phieu`, `phieu_khong_ton_tai`, `phieu_sai_nguoi`, `phieu_khong_hop_le`; synthetic không đòi phiếu.
 - TODO-2: `synth_trong_test`, `ro_ri_nguoi`, ma trận phủ `o_thieu` theo clip thật.
 - Danh tính nâng cao: tên chữ thường/dấu chấm, toạ độ không chữ GPS, biển số; bỏ cờ nhầm "GPS tắt".
-- Test: 44 test hồ sơ trong `tests/test_qc_hoso.py`, toàn suite 59 test pass.
+- Test: 44 test hồ sơ trong `tests/test_qc_hoso.py`, toàn suite 59 test pass trên branch; 91 test pass trên `lead/integration` sau merge (`d4b9ac5`).
 - Lô luyện CAB-L01 (toàn hệ thống tại commit `15c82be`): precision bắt buộc 26.7% → 100% (16/16), recall 30.8% → 61.5% (16/26); lỗi hồ sơ bắt được 3/11 → 11/11.
 - Cờ hồ sơ CAB-B01: issue DUONG-001…018 và đối chứng DUONG-019 trong `team/handoffs/duong/issue_fragment.csv`; bảng/khoá/cột trong `REVIEW_NOTES.md`.
 
