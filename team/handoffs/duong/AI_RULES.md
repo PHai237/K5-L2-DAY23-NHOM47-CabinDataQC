@@ -13,7 +13,7 @@ Prompt gốc: `team/prompts/DUONG_CODEX.md` (đã có trong repo), tóm tắt th
 
 ## Code AI viết / sửa
 
-`todo1_hoso_phieu`, `todo2_hoso_chia_tap_ma_tran`, `tuychon_danh_tinh_nang_cao`, helper `_bang/_gt/_co_toa_do/_vi_tri`, hằng guideline, đổi hai mode; `tests/test_qc_hoso.py`. Sau lần chạy đầu không cần sửa logic (44/44 pass, CAB-L01 hồ sơ 10/10, 0 cờ nhầm). Thiết kế chủ động sửa FP của basic: bỏ cờ "GPS tắt" và không đòi phiếu với synthetic.
+`todo1_hoso_phieu`, `todo2_hoso_chia_tap_ma_tran`, `tuychon_danh_tinh_nang_cao`, helper `_bang/_gt/_co_toa_do/_vi_tri`, hằng guideline, đổi hai mode; `tests/test_qc_hoso.py`. Sau lần chạy đầu không cần sửa logic (44/44 pass, CAB-L01 hồ sơ 11/11, 0 cờ nhầm). Thiết kế chủ động sửa FP của basic: bỏ cờ "GPS tắt" và không đòi phiếu với synthetic.
 
 ## Kết quả thật 5 sai / 5 đúng
 

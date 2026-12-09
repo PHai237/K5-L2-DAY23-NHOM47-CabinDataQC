@@ -23,7 +23,9 @@ Nhóm test: `ConsentTodo1Test` 15, `SplitMatrixTodo2Test` 12, `IdentityAdvancedT
 | Trúng riêng biệt / trùng / cờ nhầm (toàn hệ thống) | 8 / 0 / 22 | 16 / 8 / 0 |
 | Precision bắt buộc | 26.7% (8/30) | 100.0% (16/16) |
 | Recall bắt buộc | 30.8% (8/26) | 61.5% (16/26) |
-| Lỗi hồ sơ bắt buộc bắt được | 3/10 | 10/10 |
+| Lỗi hồ sơ bắt buộc bắt được | 3/11 | 11/11 |
+
+Chi tiết 11 lỗi hồ sơ bắt buộc (dòng "Recall theo loại lỗi" của grader): gps 1, ten_that 1, thieu_phieu 1, phieu_da_rut 1, phieu_thieu_muc 1, synth_trong_test 2, ro_ri_nguoi 1, o_thieu 3. Baseline chỉ bắt gps, ten_that, thieu_phieu (3/11). Bản trước của file này ghi nhầm 3/10 → 10/10 do cộng sai; sửa 2026-12-09 theo nhắc của Hải, đối chiếu lại `local/duong/grade_baseline.txt` và `grade_after.txt`.
 | Điểm cộng | 0/5 (lô luyện không có lỗi danh tính nâng cao) | 0/5 |
 
 - 8 cờ "trùng" đều là `phieu_khong_hop_le` trên nhiều file cùng trỏ tới một phiếu (C012 đã rút: 6 file; C015 thiếu tick lien_he: 4 file). Grader ghép 1 cờ/phiếu, phần còn lại là trùng, không tăng mẫu số precision. Giữ báo theo từng file đúng gợi ý docstring.
