@@ -14,4 +14,4 @@ Tôi kiểm chéo PR OMS của Hạ tại HEAD `f8738e7`, chạy 18 test OMS và
 
 ## Điều rút ra và phần chờ kiểm tay
 
-Cờ tự động là câu hỏi để kiểm tay. EAR thấp có thể do nhãn mắt, điểm landmark hoặc lóa kính; chỉ số một mình không quyết định được nguyên nhân. Codex đã xem video và overlay của năm mục HUNG-001–005, ghi kết luận sơ bộ cùng frame trong `issue_fragment.csv` và `REVIEW_NOTES.md`. **Tôi chưa tự xác nhận lại video**, nên các quyết định này chưa được tính là lỗi thật đã kiểm tay bởi Hùng; tôi sẽ đối chiếu và sửa từng mục trước khi chốt bàn giao cho Hải.
+Cờ tự động là câu hỏi để kiểm tay. EAR thấp có thể do nhãn mắt, điểm landmark hoặc lóa kính; chỉ số một mình không quyết định được nguyên nhân. Codex đã xem video và overlay của năm mục HUNG-001–005, ghi frame và căn cứ trong `issue_fragment.csv` và `REVIEW_NOTES.md`. Tôi đã kiểm tra lại và xác nhận đồng ý cả năm kết luận: mốc phone đảo, event nhắm mắt quá ngắn, hai cờ cùng một khoảng ngáp lệch và điểm mốc mắt trái khiến EAR thấp dù mắt mở. Năm cờ này tương ứng bốn nguyên nhân; không suy ra precision toàn lô từ mẫu chọn này.
