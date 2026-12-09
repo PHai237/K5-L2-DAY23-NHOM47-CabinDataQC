@@ -8,6 +8,8 @@ Overlay ở `local/hung/`; video gốc ở `lo/CAB-B01/dms/video/`. Frame trích
 
 Hùng đã kiểm tra lại video và xác nhận cả năm quyết định trong `issue_fragment.csv`. HUNG-003/004 cùng một khoảng event ngáp lệch, nên năm cờ phản ánh bốn nguyên nhân. Đây là mẫu chọn theo mã cờ, không dùng để ước lượng precision toàn lô.
 
+Đã đối chiếu cả năm cờ với `ket-qua/report_CAB-B01.csv` 82 cờ trên `lead/integration`: clip, vị trí và mã quy tắc đều có dòng tương ứng. Fragment dùng mã quyết định `loi_that` theo mẫu issue của nhóm. Tại lần kiểm này, năm dòng HUNG-001–005 trong `ket-qua/issue_list.csv` chính thức vẫn là `chua_ro` và ghi “CHƯA KIỂM VIDEO”; Hải cần đồng bộ chúng từ fragment sau khi nghiệm thu PR tài liệu. Thành viên không sửa deliverable chính thức.
+
 | Mục | Kết luận đã xác nhận | Việc còn làm khi sửa nhãn |
 | --- | --- | --- |
 | HUNG-001 · cab_1002 | Event phone đảo mốc. | Chốt biên rồi đổi start/end. |
