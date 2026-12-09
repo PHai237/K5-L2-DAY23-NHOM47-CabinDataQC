@@ -13,6 +13,7 @@ Khi Coach mở repo gốc, một thành viên tạo fork **public** từ repo St
 | `ket-qua/prompt_ai.md` | Prompt, 5 ca sai, 5 ca đúng và kết quả thử |
 | `report/team/group_report.md` | Ô 4, gồm dữ liệu máy quét, phần kiểm tay, rủi ro và quyết định lô |
 | `report/team/<MSSV>_<HoTen>.md` | Báo cáo cá nhân của từng thành viên |
+| `local/tu_cham_<MSSV>.csv` | Ô 5 do từng thành viên tự điền, nộp trong repo theo xác nhận mới của Coach |
 
 Dùng mã ảnh hoặc clip/frame cho DMS và OMS. Với hồ sơ, dùng khóa dòng như tên file, mã phiếu, mã người hoặc ô ma trận, kèm tên cột làm bằng chứng. Trong `issue_list.csv`, ghi đường dẫn ảnh tương đối từ gốc repo hoặc tọa độ. Nhiều dòng manifest chỉ có metadata, dùng tên bảng và khóa dòng để kiểm các cờ đó.
 
@@ -27,9 +28,11 @@ git status --short
 
 Soát danh sách tệp, commit và push bài lên fork. Mỗi thành viên tự nộp **URL fork public** trên LMS bằng tài khoản cá nhân. Giữ nguyên dữ liệu đầu vào của bài. Coach chạy lại script ở commit đã nhận trên bản CAB-B01 chuẩn từ repo phát hành. Điểm script lấy từ report tái tạo. Coach dùng CSV trong fork để ghi nhận chênh lệch và đối chiếu danh sách issue với các cờ của report tái tạo.
 
-## Nộp riêng Ô 5
+## Nộp Ô 5 trong repo
 
-Mỗi thành viên sao chép `mau/tu_cham.csv` thành `local/tu_cham_<MSSV>.csv`, điền mẫu và tải tệp lên mục nộp riêng Day 23 trên LMS mà Coach công bố cho lớp. Coach phải công bố mục nhận có quyền xem giới hạn trước khi phát bài. Giữ báo cáo cá nhân trong `report/team/` và Ô 5 trong `local/`. Git bỏ qua `local/` và tệp `tu_cham_<MSSV>.csv`.
+Theo xác nhận mới của Coach, mỗi thành viên sao chép `mau/tu_cham.csv` thành `local/tu_cham_<MSSV>.csv`, tự điền điểm, bằng chứng và việc trước Day24, rồi commit/push CSV vào repo. Hướng dẫn này thay hướng dẫn nộp riêng Ô 5 qua LMS trước đây; URL fork vẫn nộp theo mục LMS của lớp. Không sửa điểm tự chấm thay thành viên và không commit bản trống.
+
+Giữ `.gitignore` với `/local/*` và `!/local/tu_cham_*.csv`: chỉ cho phép CSV Ô 5, không đưa log, ảnh, report tạm, `.venv` hoặc artifact local khác lên Git. Báo cáo cá nhân vẫn ở `report/team/`.
 
 ## Hạn nộp
 

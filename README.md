@@ -93,7 +93,7 @@ Bản gốc trên lô luyện có 30 cờ, precision bắt buộc khoảng 27% v
 3. Xác nhận ít nhất 20 cờ, gồm tất cả cờ OMS mức `cao` do script nhóm tạo ra và mẫu ở các phần còn lại. Điền `ket-qua/issue_list.csv` từ mẫu. Với OMS/DMS, lưu ảnh cắt hoặc ghi tọa độ. Với cờ hồ sơ, ghi tên bảng, khóa dòng và cột cần kiểm.
 4. Điền Ô 4 trong `report/team/group_report.md`. Nêu máy quét gì, đã kiểm tay cách nào, phần còn lọt và quyết định lô kèm mã issue.
 5. Nộp quy tắc nhờ AI viết trong `ket-qua/prompt_ai.md` theo mẫu, gồm prompt, 5 ca sai, 5 ca đúng và kết quả.
-6. Mỗi thành viên đưa báo cáo cá nhân lên `report/team/`. Điền Ô 5 theo mẫu `mau/tu_cham.csv` và nộp riêng cho Coach qua LMS theo [hướng dẫn nộp](SUBMISSION.md#nộp-riêng-ô-5).
+6. Mỗi thành viên đưa báo cáo cá nhân lên `report/team/`. Theo xác nhận mới của Coach, điền Ô 5 theo mẫu `mau/tu_cham.csv` và commit `local/tu_cham_<MSSV>.csv` vào repo theo [hướng dẫn nộp](SUBMISSION.md#nộp-ô-5-trong-repo). Chỉ cho phép `local/tu_cham_*.csv`; log, ảnh, report tạm và artifact local khác vẫn bị Git bỏ qua. Không tự chấm thay thành viên.
 
 Xem [checkpoint](CHECKPOINTS.md), [quy định](RULES.md), [hướng dẫn nộp](SUBMISSION.md) và [rubric 100 điểm + 10 điểm cộng](RUBRIC.md).
 
