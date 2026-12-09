@@ -1,0 +1,7 @@
+﻿nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Hiểu mục tiêu thu thập dữ liệu theo yêu cầu, theo lỗi model và cách đối chiếu với hồ sơ lô cabin ở Day 23.",Ôn lại cách lập kế hoạch thu thập bù ô thiếu dựa trên ma trận phủ của lô CAB-B01.
+Synthetic & domain gap,Day 17–18,2,"Hiểu vai trò dữ liệu synthetic, nguyên tắc không đưa synthetic vào tập test và không yêu cầu phiếu đồng ý cho ảnh synthetic.",Xem lại cách kiểm tra domain gap và tỷ lệ synthetic trong nhóm hồ sơ của Dương trước Day 24.
+Pipeline & active learning,Day 19,2,Nắm luồng máy quét tạo cờ rồi người kiểm tay ưu tiên các ca mức cao để lọc lỗi trước khi sửa nhãn.,Ôn lại tiêu chí chọn mẫu kiểm tay ngoài cờ để tránh bỏ lọt lỗi trong pipeline QC.
+Road elements & SVM,Day 20,2,Hiểu quy trình kiểm tra dữ liệu và ranh giới phân loại cơ bản từ buổi học trước.,Đọc lại ghi chú buổi Day 20 về lỗi phân loại biên để đối chiếu với cách đặt ngưỡng QC.
+Gán nhãn DMS & OMS,Day 21–22,2,Đã triển khai kiểm tra OMS Bài 2 (mặt nạ dây) và Bài 4 (pose 17 điểm) cùng kiểm tay 16 cờ OMS trên CAB-B01 (issue_fragment.csv).,"Kiểm tay nốt 2 ảnh OMS mức trung bình (ảnh 15, 28) và đọc lại quy ước DMS Bài 3 của Hùng."
+"Cabin: thu, đồng ý, script QC",Day 23,2,"Hoàn thành module src/qc_oms.py (TODO-6, TODO-7, OMS nâng cao), 21/21 unit test pass, recall OMS CAB-L01 7/7 và nộp PR #2.",Đối chiếu lại toàn bộ 11 cờ OMS mức cao trên report CAB-B01 tích hợp cuối và review chéo nhánh của Hải.
