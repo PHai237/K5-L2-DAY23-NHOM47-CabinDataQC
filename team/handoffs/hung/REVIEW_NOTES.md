@@ -1,13 +1,20 @@
-# Kiểm chứng và phần chờ review
+# Kiểm chứng DMS
 
-Ngày 09/12/2026 GMT+7. Codex đối chiếu report CAB-B01 thử từ nhánh `feat/hung-dms` với dòng sự kiện, phân bố nhãn và tọa độ landmark tại các cờ dưới đây. Dùng cờ đầu tiên của từng mã trong report để lấy hai ví dụ DMS cơ bản, hai ví dụ TODO-3 và một ví dụ TODO-4. Frame overlay là điểm giữa khoảng, làm tròn xuống. Đây là mẫu chọn trong cờ, không ước lượng precision toàn lô.
+Ngày 09/12/2026 GMT+7. Từ report CAB-B01 thử trên nhánh `feat/hung-dms` tại HEAD `519e9ba`, chọn hai cờ DMS cơ bản, hai cờ TODO-3 và một cờ TODO-4 để đối chiếu CSV, overlay và video. Danh sách năm mục cùng vị trí, frame đã xem, quy tắc, quyết định, bằng chứng và việc cần làm nằm trong `team/handoffs/hung/issue_fragment.csv`.
 
-| Clip và frame overlay | Khoảng và mã | Bằng chứng CSV và bước kiểm tay |
+Overlay ở `local/hung/`; video gốc ở `lo/CAB-B01/dms/video/`. Frame trích ở `local/hung/review_frames/` được Git bỏ qua. Hùng đã cung cấp họ tên Lê Trần Phi Hùng và MSSV 2A202603353. Hải đã nghiệm thu code DMS APPROVE; bản nhóm 82 cờ được chốt riêng.
+
+## Kiểm video và xác nhận của Hùng
+
+Hùng đã kiểm tra lại video và xác nhận cả năm quyết định trong `issue_fragment.csv`. HUNG-003/004 cùng một khoảng event ngáp lệch, nên năm cờ phản ánh bốn nguyên nhân. Đây là mẫu chọn theo mã cờ, không dùng để ước lượng precision toàn lô.
+
+Đã đối chiếu cả năm cờ với `ket-qua/report_CAB-B01.csv` 82 cờ trên `lead/integration`: clip, vị trí và mã quy tắc đều có dòng tương ứng. Fragment dùng mã quyết định `loi_that` theo mẫu issue của nhóm. Tại lần kiểm này, năm dòng HUNG-001–005 trong `ket-qua/issue_list.csv` chính thức vẫn là `chua_ro` và ghi “CHƯA KIỂM VIDEO”; Hải cần đồng bộ chúng từ fragment sau khi nghiệm thu PR tài liệu. Thành viên không sửa deliverable chính thức.
+
+| Mục | Kết luận đã xác nhận | Việc còn làm khi sửa nhãn |
 | --- | --- | --- |
-| cab_1002 f194 | 120–269, `end_nho_hon_start` | events dòng 4 có start=269, end=120. 150/150 frame trong khoảng đã sắp lại có gaze=phone. Thứ tự cột sai trên CSV. Kiểm hai biên trên video trước khi sửa. |
-| cab_1005 f143 | 141–146, `su_kien_qua_ngan` | events dòng 8 gán eyes_closed 6 frame, dưới 16. Có 3 closed, 2 half, 1 open. Xem toàn đoạn để phân biệt chớp mắt với khoảng bị cắt. |
-| cab_1001 f317 | 286–348, `su_kien_vs_frame` | events dòng 3 gán yawn, chỉ 3/63 frame là yawn, 60 frame closed. Kiểm nhãn và hai biên sự kiện. |
-| cab_1001 f257 | 226–288, `frame_thieu_su_kien` | 63 frame liên tục mouth=yawn, phần giao lớn nhất với sự kiện cùng loại là 3 frame. Xem cùng cờ trước để kiểm khả năng lệch thời gian của một sự kiện trước khi thêm mới. |
-| cab_1003 f162 | 154–171, `ear_vs_nhan` | 18 frame eye=open. Tại f162, EAR mắt trái ảnh 0,0346, trung vị mở 0,2099, ngưỡng 0,0945. Mắt phải 0,2212 so với trung vị 0,2183. So video và overlay để phân biệt landmark, chớp/nhắm mắt hoặc lóa. |
+| HUNG-001 · cab_1002 | Event phone đảo mốc. | Chốt biên rồi đổi start/end. |
+| HUNG-002 · cab_1005 | Event eyes_closed 6 frame là chớp ngắn. | Loại event quá ngắn. |
+| HUNG-003/004 · cab_1001 | Khoảng event yawn lệch đoạn miệng mở; hai cờ cùng một nguyên nhân. | Chốt biên thực tế rồi sửa một event. |
+| HUNG-005 · cab_1003 | `eye=open` có căn cứ; điểm mí trái bị dồn làm EAR tính ra thấp. | Rà và sửa điểm mốc mắt trái. |
 
-Ảnh được tạo để Hùng xem tại `local/hung/`. Chưa có người xác nhận bằng xem video. Dương review module và Hải final review còn chờ. `issue_fragment.csv` lưu năm mục tạm cho Hải/Hùng, chưa tính vào số cờ đã xác nhận. Chưa có xác nhận MSSV/họ tên để tạo báo cáo cá nhân.
+Chưa chốt chính xác biên event mới và ID landmark cần sửa; các việc này thuộc bước chỉnh dữ liệu sau review. Kiểm chéo PR OMS của Hạ được ghi riêng tại `team/handoffs/hung/PR2_REVIEW.md`. Handoff này chỉ ghi evidence; không sửa dữ liệu gốc, code, test hoặc report 82 cờ của nhóm.
