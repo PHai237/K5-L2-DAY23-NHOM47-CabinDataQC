@@ -1,23 +1,27 @@
 # Nhóm Day 23 · Cabin Data QC
 
-- Tên nhóm: NHOM47
-- Level/lớp: L2
-- URL fork public: https://github.com/PHai237/K5-L2-DAY23-NHOM47-CabinDataQC
-- Điểm bắt đầu: [team/README.md](team/README.md)
-- Tên gọi/phân công đã được Lead xác nhận; họ tên đầy đủ/MSSV chờ từng người cung cấp. Phân công không chứng nhận việc đã hoàn thành.
+- Nhóm: NHOM47 · L2 · VinUni AI20K K5.
+- Fork public: https://github.com/PHai237/K5-L2-DAY23-NHOM47-CabinDataQC
+- Họ tên/MSSV cả bốn thành viên đã được cung cấp và xác nhận trong phiên Lead hoặc báo cáo cá nhân của chính người học.
 
-| MSSV | Họ và tên | Phần việc | Người kiểm chéo |
+| MSSV | Họ và tên | Phần việc | Người kiểm chéo (phân công) |
 | --- | --- | --- | --- |
-| CHƯA CUNG CẤP | Hải — họ tên đầy đủ CHƯA CUNG CẤP | Lead: kiến trúc/interface, review, tích hợp, grader/rubric, issue/prompt AI, Ô4, quyết định lô, release/hồ sơ | Hạ |
-| CHƯA CUNG CẤP | Dương — họ tên đầy đủ CHƯA CUNG CẤP | TODO-1/2, danh tính nâng cao, kiểm cờ hồ sơ | Hải |
-| CHƯA CUNG CẤP | Hùng — họ tên đầy đủ CHƯA CUNG CẤP | TODO-3/4/5, MAR/kịch bản, vị trí Bài 3, evidence DMS | Dương |
-| CHƯA CUNG CẤP | Hạ — họ tên đầy đủ CHƯA CUNG CẤP | TODO-6/7, OMS nâng cao, toàn bộ OMS cao report cuối | Hùng |
+| 2A202604047 | Phạm Hải | Team Lead: scaffold/interface, công cụ review, tích hợp, kiểm thử, tổng hợp issue/prompt AI/Ô 4 và chốt hồ sơ | Hạ |
+| 2A202603332 | Phạm Văn Dương | TODO-1/2: consent, split, coverage và danh tính nâng cao; kiểm hồ sơ | Hải |
+| 2A202603353 | Lê Trần Phi Hùng | TODO-3/4/5: DMS, EAR, FL50; MAR/kịch bản và vị trí Bài 3; evidence DMS | Dương |
+| 2A202603325 | Nguyễn Nhật Hạ | TODO-6/7: mask, pose và OMS nâng cao; kiểm toàn bộ OMS cao | Hùng |
 
-| Việc | Người phụ trách | Bằng chứng |
-| --- | --- | --- |
-| Setup và tích hợp script | Hải | team/handoffs/hai/; commit scaffold và test thực tế |
-| Đối chiếu cờ DMS, OMS và hồ sơ | Hùng / Hạ / Dương | Handoff riêng; scaffold chưa có xác nhận kiểm tay |
-| Tổng hợp Ô4 và quyết định lô | Hải | report/team/group_report.md sau tích hợp, hiện còn mẫu |
-| Soát fork và hồ sơ nộp | Hải và cả bốn thành viên | Theo SUBMISSION; từng người tự nộp URL/Ô5 LMS |
+PR #1/#3/#4/#2 đã merge bằng merge commit vào `lead/integration`, commit code tích hợp `b6338865c797ffe0c18bc5b80cf63176b77160fa`. Sau merge: 125/125 unittest PASS; CAB-L01 bắt buộc P26/30=86,67%, R26/26=100%. Lead chấp nhận các giới hạn A/B/C trên đầu vào bất thường ngoài hai lô; không sửa định nghĩa guideline/contract. CAB-B01 có 82 cờ, dữ liệu giữ nguyên.
 
-Kiểm chéo Hải → Dương → Hùng → Hạ → Hải. Người kiểm chéo phải hiểu quy tắc, chạy/đọc test, xem evidence, ghi phần đã kiểm/chưa kiểm; không xác nhận hình thức. Hải final review mọi PR. Báo cáo cá nhân dùng thông tin được xác nhận và đóng góp thật; Ô5 giữ local/nộp riêng.
+| Bằng chứng | Trạng thái |
+| --- | --- |
+| Dương kiểm hồ sơ | 18 issue nguồn → 29 cờ riêng theo file; 3 nhóm consent → 14 cờ; DUONG-019 giữ ngoài số đếm |
+| Hạ kiểm OMS | 16 cờ có kết luận từ handoff, gồm đủ 11 cao; đã đối chiếu máy với report chốt, 22/22 dòng OMS giống report branch được kiểm trước |
+| Hùng kiểm DMS | 5 mẫu còn chua_ro, chưa xác nhận xem video; cần Hùng hoàn tất |
+| Kiểm chéo | Hải review kỹ thuật với hỗ trợ Codex; Hùng có PR2_REVIEW; Dương có CROSS_REVIEW_PR3 ghi rõ AI hỗ trợ. Phân công không thay xác nhận đọc hiểu của thành viên |
+| Quyết định lô | **Hold**, Hải xác nhận ngày 09/12/2026; lý do/việc cần làm trong Ô 4 |
+| Hồ sơ nộp | Đã có report/issue/prompt/Ô 4 và báo cáo Hải/Dương/Hạ; thiếu báo cáo cá nhân Hùng, xác nhận DMS và phần nộp riêng LMS |
+
+Báo cáo cá nhân: [Hải](report/team/2A202604047_PhamHai.md), [Dương](report/team/2A202603332_PhamVanDuong.md), [Hạ](report/team/2A202603325_NguyenNhatHa.md). Hùng tự viết `report/team/2A202603353_LeTranPhiHung.md` theo mẫu và đóng góp thật.
+
+Ô 5 giữ local, từng người tự duyệt điểm và nộp riêng LMS; không commit. Hải đã cho phép publish bản hiện tại lên lead/integration và main, giữ 82 cờ, Hold, 45 quyết định và 5 mục chua_ro. Báo cáo cá nhân Hùng và evidence DMS chờ bổ sung sau; không tích hợp code followup. Chưa nộp LMS.

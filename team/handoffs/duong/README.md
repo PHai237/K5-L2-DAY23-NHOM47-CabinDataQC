@@ -1,6 +1,6 @@
 # Handoff Dương
 
-Branch feat/duong-hoso; [task](../../tasks/DUONG.md), [prompt](../../prompts/DUONG_CODEX.md). Reviewer Hải, Hải final review. Hiện chỉ có hướng dẫn scaffold, chưa có implementation hoặc evidence được xác nhận.
+Branch feat/duong-hoso; [task](../../tasks/DUONG.md), [prompt](../../prompts/DUONG_CODEX.md). Reviewer Hải, Hải final review. Trạng thái (2026-12-09): implementation TODO-1/TODO-2/danh tính nâng cao đã merge vào lead/integration qua PR #1 (head `06b504b`, merge `d4b9ac5`); PR #4 bổ sung số liệu 11/11 và evidence kiểm tay của Dương. Năm handoff và issue_fragment.csv nằm trong thư mục này.
 
 Tự tạo năm file sau bằng kết quả thật:
 
