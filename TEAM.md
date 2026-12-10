@@ -20,8 +20,8 @@ PR #1/#3/#4/#2 đã merge bằng merge commit vào `lead/integration`, commit co
 | Hùng kiểm DMS | PR #7: đã xác nhận 5 cờ lỗi thật sau kiểm video; HUNG-003/004 cùng nguyên nhân, tổng 4 nguyên nhân |
 | Kiểm chéo | Hải review kỹ thuật với hỗ trợ Codex; Hùng có PR2_REVIEW; Dương có CROSS_REVIEW_PR3 ghi rõ AI hỗ trợ. Phân công không thay xác nhận đọc hiểu của thành viên |
 | Quyết định lô | **Hold**, Hải xác nhận ngày 09/12/2026; lý do/việc cần làm trong Ô 4 |
-| Hồ sơ nộp | Đủ 4 báo cáo cá nhân; issue list 50 cờ có quyết định, 0 DMS chờ xác nhận; còn thiếu Ô 5 Hùng tự điền |
+| Hồ sơ nộp | Đủ 4/4 báo cáo cá nhân, 4/4 Ô 5; issue list 50 cờ có quyết định, 0 DMS chờ xác nhận |
 
 Báo cáo cá nhân: [Hải](report/team/2A202604047_PhamHai.md), [Dương](report/team/2A202603332_PhamVanDuong.md), [Hạ](report/team/2A202603325_NguyenNhatHa.md). [Hùng](report/team/2A202603353_LeTranPhiHung.md) đã bổ sung qua PR #7.
 
-Cập nhật 10/12/2026: PR #5 và #7 đã tích hợp, giữ 82 cờ, Hold và giới hạn A/B/C. Issue list có 50 cờ đã có quyết định (47 lỗi thật, 3 hợp lệ); số cờ không phải số nguyên nhân độc lập. Không tích hợp PR #6. Theo xác nhận mới của Coach, Ô 5 nộp bằng CSV trong repo; chỉ local/tu_cham_*.csv được phép đưa lên Git. Hải/Dương/Hạ đã có Ô 5; Hùng còn chờ tự điền và push bổ sung. Chưa đồng bộ bản cập nhật này lên main khi thiếu Ô 5 Hùng; chưa nộp URL LMS.
+Cập nhật 10/12/2026: PR #5 và #7 đã tích hợp, giữ 82 cờ, Hold và giới hạn A/B/C. Issue list có 50 cờ đã có quyết định (47 lỗi thật, 3 hợp lệ); số cờ không phải số nguyên nhân độc lập. Không tích hợp PR #6. Theo xác nhận mới của Coach, Ô 5 nộp bằng CSV trong repo; chỉ local/tu_cham_*.csv được phép đưa lên Git. Đủ 4/4 Ô 5 do thành viên tự điền; Hải đã APPROVE Ô 5 Hùng tại a8c695eae3a9fb7c3ae0e55d26e8b33700317036 và cho phép chốt main. Đủ hồ sơ repo; từng thành viên tự nộp URL LMS.
